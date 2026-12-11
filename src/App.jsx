@@ -1,26 +1,19 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Page1 from "./pages/page1";
+import Page2 from "./pages/page2";
+import Page3 from "./pages/page3";
+import Header from "./header";
 
 function App() {
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        background: "#0f172a",
-        color: "white",
-        fontFamily: "Arial, sans-serif",
-      }}
-    >
-      <h1 style={{ fontSize: "64px" }}>
-        Hello 👋
-      </h1>
-
-      <p style={{ color: "#94a3b8" }}>
-        Welcome to my Offline PWA!
-      </p>
-    </div>
+    <BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Page1 />} />     
+        <Route path="/page2" element={<Page2 />} />
+        <Route path="/page3" element={<Page3 />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
